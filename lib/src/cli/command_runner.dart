@@ -74,7 +74,7 @@ class FlutterpiToolCommandRunner extends CommandRunner<void>
   }
 
   @override
-  final ToolContext toolContext = LazyFlutterpiToolContext();
+  final ToolContext toolContext = FlutterpiToolContext();
 
   @override
   Analytics get analytics => const NoOpAnalytics();

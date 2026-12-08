@@ -19,9 +19,7 @@ import 'package:flutterpi_tool/src/fltool/globals.dart' as globals;
 
 import '../fake_github.dart';
 import 'fake_doctor.dart';
-import 'fake_flutter_version.dart';
 import 'fake_process_manager.dart';
-import 'mock_flutterpi_artifacts.dart';
 import 'mock_more_os_utils.dart';
 
 Future<V> runInThrowingContext<V>(
@@ -46,7 +44,7 @@ Future<V> runInThrowingContext<V>(
       fltool.AndroidWorkflow: () => fail(fltool.AndroidWorkflow),
       fltool.ApplicationPackageFactory: () =>
           fail(fltool.ApplicationPackageFactory),
-      fltool.Artifacts: () => MockFlutterpiArtifacts(),
+      fltool.Artifacts: () => fail(fltool.Artifacts),
       fltool.AssetBundleFactory: () => fail(fltool.AssetBundleFactory),
       fltool.BotDetector: () => fail(fltool.BotDetector),
       fltool.BuildSystem: () => fail(fltool.BuildSystem),
@@ -65,7 +63,7 @@ Future<V> runInThrowingContext<V>(
           fail(fltool.DoctorValidatorsProvider),
       fltool.EmulatorManager: () => fail(fltool.EmulatorManager),
       fltool.FeatureFlags: () => fail(fltool.FeatureFlags),
-      fltool.FlutterVersion: () => FakeFlutterVersion(),
+      fltool.FlutterVersion: () => fail(fltool.FlutterVersion),
       fltool.FlutterCommand: () => fail(fltool.FlutterCommand),
       fltool.FlutterProjectFactory: () => fail(fltool.FlutterProjectFactory),
       fltool.FileSystem: () => fail(fltool.FileSystem),
@@ -82,7 +80,6 @@ Future<V> runInThrowingContext<V>(
       fltool.OperatingSystemUtils: () => fail(fltool.OperatingSystemUtils),
       fltool.OutputPreferences: () => fail(fltool.OutputPreferences),
       fltool.PersistentToolState: () => fail(fltool.PersistentToolState),
-      fltool.PreRunValidator: () => const fltool.NoOpPreRunValidator(),
       fltool.ProcessInfo: () => fail(fltool.ProcessInfo),
       fltool.PlistParser: () => fail(fltool.PlistParser),
       ProcessManager: () => fail(ProcessManager),
@@ -90,7 +87,7 @@ Future<V> runInThrowingContext<V>(
       fltool.Platform: () => fail(fltool.Platform),
       fltool.ProcessUtils: () => fail(fltool.ProcessUtils),
       fltool.Pub: () => fail(fltool.Pub),
-      fltool.Stdio: () => fltool.Stdio(),
+      fltool.Stdio: () => fail(fltool.Stdio),
       fltool.SystemClock: () => fail(fltool.SystemClock),
       fltool.Signals: () => fail(fltool.Signals),
       fltool.UserMessages: () => fail(fltool.UserMessages),
@@ -175,6 +172,11 @@ Future<V> runInTestContext<V>(
             logger: globals.logger,
           ),
       fltool.Doctor: () => FakeDoctor(globals.logger),
+      fltool.PersistentToolState: () => fltool.PersistentToolState.test(
+            directory: globals.fs.directory('/persistent_tool_state')
+              ..createSync(recursive: true),
+            logger: globals.logger,
+          ),
       ...overrides,
     },
   );

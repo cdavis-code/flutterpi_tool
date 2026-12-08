@@ -38,12 +38,11 @@ jobs:
         with:
           cache: true
           channel: stable
-          flutter-version: 3.47.0
+          flutter-version: 3.50.2
 
       - name: Install dependencies & Activate as global executable
         run: |
-          flutter pub get
-          flutter pub global activate -spath .
+          dart tool/activate.dart
 
       - name: Create test app
         run: flutter create test_app

@@ -14,14 +14,20 @@ Setting up is as simple as:
 flutter pub global activate flutterpi_tool
 ```
 
-On Flutter 3.50 and newer this fails inside the SDK's own `flutter_tools` package
-([#100](https://github.com/ardera/flutterpi_tool/issues/100)). Install from a checkout instead, which
-works out the SDK paths for you:
+On Flutter 3.50 and newer, this currently fails with an error inside the SDK's own `flutter_tools` package
+(`"packages/flutter_tools_core" is a path, but this isn't a local pubspec`, see
+[#103](https://github.com/ardera/flutterpi_tool/issues/103) and
+[flutter/flutter#198050](https://github.com/flutter/flutter/issues/198050)). Until that's fixed in flutter,
+install from a checkout instead. The activate script works out the SDK paths for you:
 
 ```shell
 git clone https://github.com/ardera/flutterpi_tool.git
-./flutterpi_tool/tool/activate.sh
+cd flutterpi_tool
+dart tool/activate.dart
 ```
+
+When working on flutterpi_tool itself, `dart tool/activate.dart --prepare` only generates the
+(machine-specific, git-ignored) `pubspec_overrides.yaml` that makes `flutter pub get` work.
 
 `flutterpi_tool` is pretty deeply integrated with the official flutter tool, so it's very well possible you encounter errors during this step when using incompatible versions.
 
